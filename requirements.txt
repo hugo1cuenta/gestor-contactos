@@ -1,0 +1,11 @@
+# dependencias q usaremos 
+
+Flask==2.3.3
+Flask-SQLAlchemy==3.0.3
+PyMySQL==1.1.0
+Flask-WTF==1.1.1
+WTForms==3.0.1
+Flask-Login==0.6.2
+
+Werkzeug==2.3.7
+email-validator==1.3.1

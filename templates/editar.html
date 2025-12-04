@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Editar contacto</h2>
+  <form method="post">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+      {{ form.nombre.label(class_='form-label') }}
+      {{ form.nombre(class_='form-control') }}
+      {% for err in form.nombre.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.telefono.label(class_='form-label') }}
+      {{ form.telefono(class_='form-control') }}
+      {% for err in form.telefono.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+    </div>
+    <div class="mb-3">
+      {{ form.correo.label(class_='form-label') }}
+      {{ form.correo(class_='form-control') }}
+      {% for err in form.correo.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a class="btn btn-secondary" href="{{ url_for('index') }}">Cancelar</a>
+  </form>
+{% endblock %}

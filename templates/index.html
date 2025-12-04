@@ -1,0 +1,47 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Contactos</h2>
+    <form class="d-flex" method="get" action="{{ url_for('index') }}">
+      <input class="form-control me-2" type="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar" name="q" value="{{ q }}">
+      <button class="btn btn-outline-light" type="submit">Buscar</button>
+    </form>
+  </div>
+
+            {% if contactos %}
+              <table class="table table-striped">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for c in contactos %}
+                  <tr>
+                    <td>{{ c.nombre | e }}</td>
+                    <td>{{ c.telefono | e }}</td>
+                    <td>{{ c.correo | e }}</td>
+                    <td class="text-end">
+                      <a class="btn btn-sm btn-secondary" href="{{ url_for('edit', contact_id=c.id) }}">Editar</a>
+                      <form method="post" action="{{ url_for('delete', contact_id=c.id) }}" style="display:inline-block" onsubmit="return confirm('¿Eliminar contacto {{ c.nombre | e }}?');">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button class="btn btn-sm btn-danger" type="submit">Eliminar</button>
+                      </form>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            {% else %}
+              <p class="text-muted">No hay contactos. Usa "Agregar" para crear uno.</p>
+            {% endif %}
+
+{% endblock %}
+
+
+
